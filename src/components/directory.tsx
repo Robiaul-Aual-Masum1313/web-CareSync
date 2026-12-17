@@ -129,21 +129,7 @@ export function Directory() {
                 </Card>
               ))}
             </div>
-            {data && (
-        <dl aria-label="Directory coverage" className="grid grid-cols-3 bg-primary py-9 text-center text-primary-foreground">
-          {[
-            ["Specialists", data.specialists.length],
-            ["Departments", data.departments.length],
-            ["Cities", new Set(data.specialists.map(d => d.city)).size],
-          ].map(([label, count]) => (
-            <div key={label} className="flex flex-col-reverse gap-1 text-xs sm:text-base">
-              <dt>{label}</dt>
-              <dd className="text-4xl font-semibold">{count}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-    </>
+              </>
         )}
       </section>
       {data && (

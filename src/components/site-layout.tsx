@@ -67,11 +67,17 @@ export function Footer() {
         <nav aria-label="Footer" className="grid gap-2 text-sm font-medium">
           {links.map(([name, href]) => <a key={name} className="hover:underline" href={href}>{name}</a>)}
         </nav>
-        <div className="flex items-start gap-4 text-sm">
-          <a href="https://x.com/intent/post?url=https%3A%2F%2Fweb-caresync.vercel.app" aria-label="Share CareSync on X">
-            <svg viewBox="0 0 24 24" width="20" fill="currentColor"><path d="M18.9 2H22l-7.3 8.4L23 22h-6.5l-5.1-6.7L5.6 22H2.4l7.5-8.6L2 2h6.6l4.6 6.1ZM17.6 20h1.8L7.6 3.9h-2Z"/></svg>
+        <div className="flex flex-col items-start gap-2 text-sm font-medium">
+          <a href="https://x.com/intent/post?url=https%3A%2F%2Fweb-caresync.vercel.app" className="flex min-h-11 items-center gap-3 hover:text-primary">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" fill="currentColor"><path d="M18.9 2H22l-7.3 8.4L23 22h-6.5l-5.1-6.7L5.6 22H2.4l7.5-8.6L2 2h6.6l4.6 6.1ZM17.6 20h1.8L7.6 3.9h-2Z"/></svg>
+            Share on X
           </a>
-          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fweb-caresync.vercel.app">Share on Facebook</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fweb-caresync.vercel.app" className="flex min-h-11 items-center gap-3 hover:text-primary">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" fill="currentColor">
+              <path d="M24 12a12 12 0 1 0-13.875 11.854V15.47H7.078V12h3.047V9.356c0-3.008 1.792-4.669 4.533-4.669 1.313 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.956.925-1.956 1.875V12h3.328l-.532 3.47h-2.796v8.384A12 12 0 0 0 24 12Z" />
+            </svg>
+            Share on Facebook
+          </a>
         </div>
       </div>
     </footer>

@@ -100,6 +100,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="grid gap-2 text-sm font-medium">
           <Link href="/about">About Us</Link>
+          <Link href="/contact">Contact Us</Link>
           {links.map(([name, href]) => <a key={name} className="hover:underline" href={href}>{name}</a>)}
         </nav>
         <div className="flex flex-col items-start gap-2 text-sm font-medium">
@@ -118,6 +119,7 @@ export function Footer() {
     </footer>
   );
 }
+
 
 
 

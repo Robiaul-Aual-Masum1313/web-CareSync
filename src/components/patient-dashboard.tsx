@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { CalendarDays, ClipboardList, CreditCard, Heart, LayoutGrid, Plus, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { account, dashboard, receipt, type DashboardData } from "@/lib/patient";
-import { day, time } from "@/lib/appointments";
+import { VisitDocument } from "./visit-document";
+import { day, time, patientRequest } from "@/lib/appointments";
 import { PatientProfile } from "./patient-profile";
 import { PatientVisits, upcoming } from "./patient-visits";
 import { Button } from "./ui/button";
@@ -129,6 +130,23 @@ export function PatientDashboard() {
                   <p>{day(item.start)} · {item.specialty}</p>
                   <p className="mt-4 whitespace-pre-wrap"><strong>Prescription</strong><br />{item.prescription || "None issued"}</p>
                   <p className="mt-4 whitespace-pre-wrap"><strong>Consultation notes</strong><br />{item.consultationNotes || "No notes available"}</p>
+                  <VisitDocument id={item._id} {...item} />
+                  {item.rating ? <p className="mt-4">Your rating · {item.rating} / 5</p> :
+                    <form className="mt-4 flex flex-wrap gap-3" onSubmit={async e => {
+                      e.preventDefault();
+                      const rating = Number(new FormData(e.currentTarget).get("rating"));
+                      try {
+                        await patientRequest("/" + item._id + "/rating", "PATCH", { rating });
+                        toast.success("Rating saved");
+                        refresh();
+                      } catch { toast.error("Unable to submit rating."); }
+                    }}>
+                      <select aria-label="Visit rating" required name="rating" defaultValue="" className="rounded-xl border bg-card p-2">
+                        <option disabled value="">Choose rating</option>
+                        {[1,2,3,4,5].map(n => <option key={n} value={n}>{n} / 5</option>)}
+                      </select>
+                      <Button type="submit">Submit rating</Button>
+                    </form>}
                 </article>
               )))}
             {tab === "payments" && (!payments.length ? <p>No transactions yet. Unpaid reservations appear in <Link className="text-primary underline" href={href("appointments")}>My appointments</Link>.</p> :
@@ -145,3 +163,5 @@ export function PatientDashboard() {
     </main>
   );
 }
+
+

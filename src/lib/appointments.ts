@@ -2,7 +2,7 @@ import { auth } from "./auth";
 
 export type Slot = { start: string; end: string; fee: number; mode: "online" | "clinic" };
 export type Appointment = Slot & {
-  symptoms?: string; prescription?: string; consultationNotes?: string; specialty: string; doctorId: string;
+  rating?: number; symptoms?: string; prescription?: string; consultationNotes?: string; specialty: string; doctorId: string;
   _id: string; doctorName: string; clinic: string; city: string;
   status: string; paymentStatus: string; demo: boolean;
 };
@@ -25,4 +25,5 @@ export async function patientRequest(path = "", method = "GET", body?: object) {
   if (!response.ok) throw Error(result.error || "Could not complete the request.");
   return result;
 }
+
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { auth } from "@/lib/auth";
+import { toast } from "sonner";
 import Link from "next/link";
 import { Menu, Sparkles, X } from "lucide-react";
 import { Logo } from "./brand/logo";
@@ -15,6 +17,8 @@ const links = [
 ];
 
 export function Header() {
+  const { data, isPending } = auth.useSession();
+  const user = data?.user;
   const [open, setOpen] = useState(false);
   const [feature, setFeature] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -34,14 +38,44 @@ export function Header() {
           <button className="flex items-center gap-1 text-primary" onClick={() => preview("AI Health Assistant")}>
             <Sparkles size={16} /> AI Health Assistant
           </button>
-          <div className="flex gap-4 sm:hidden">
-            <Button variant="outline" onClick={() => preview("Login")}>Login</Button>
-            <Button onClick={() => preview("Registration")}>Register</Button>
-          </div>
+          {!isPending && !user && <div className="flex gap-5 sm:hidden">
+            <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
+            <Link href="/register" onClick={() => setOpen(false)}>Register</Link>
+          </div>}
         </nav>
         <ThemeToggle />
-        <Button className="hidden px-3 text-sm sm:flex" variant="ghost" onClick={() => preview("Login")}>Login</Button>
-        <Button className="hidden text-sm sm:flex" onClick={() => preview("Registration")}>Register</Button>
+        {!isPending && (user ? (
+          <details className="relative">
+            <summary className="flex cursor-pointer list-none items-center gap-2">
+              <span className="grid size-10 place-items-center overflow-hidden rounded-full bg-accent text-primary">
+                {user.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={user.image} referrerPolicy="no-referrer" className="size-full object-cover" alt="Account" />
+                ) : user.name.slice(0, 1)}
+              </span>
+              <span className="hidden max-w-24 truncate text-sm font-semibold sm:block">
+                {user.name}<small className="block text-primary capitalize">{user.role}</small>
+              </span>
+            </summary>
+            <div className="absolute -right-10 top-14 grid w-56 gap-4 rounded-2xl border bg-card p-5 text-sm shadow-lg sm:right-0" onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
+              <span className="truncate font-semibold capitalize">{user.name} · {user.role}</span>
+              <Link href={"/dashboard/" + user.role}>Dashboard</Link>
+              <Link href={"/dashboard/" + user.role + "#activity"}>{user.role === "operator" ? "Schedule queue" : "My appointments"}</Link>
+              <Link href={"/dashboard/" + user.role + "#profile"}>Profile settings</Link>
+              <button className="text-left font-semibold text-primary" onClick={async () => {
+                const result = await auth.signOut();
+                if (result.error) return toast.error("Unable to sign out.");
+                toast.success("Signed out");
+                setTimeout(() => window.location.replace("/"), 650);
+              }}>Logout</button>
+            </div>
+          </details>
+        ) : (
+          <div className="hidden items-center gap-5 text-sm font-semibold sm:flex">
+            <Link href="/login">Login</Link>
+            <Link className="rounded-full bg-primary px-5 py-3 text-primary-foreground" href="/register">Register</Link>
+          </div>
+        ))}
         <Button size="icon" variant="ghost" aria-label="Toggle menu" aria-expanded={open} aria-controls="navigation" className="xl:hidden" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </Button>
@@ -83,4 +117,5 @@ export function Footer() {
     </footer>
   );
 }
+
 

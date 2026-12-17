@@ -9,9 +9,11 @@ import { auth } from "@/lib/auth";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Card } from "./ui/card";
+import { PhotoPicker, savePhoto } from "./photo-picker";
 import { BookingArt } from "./brand/booking-art";
 
 export function AuthForm({ register = false }: { register?: boolean }) {
+  const [file, setFile] = useState<File | null>(null);
   const [client, setClient] = useState(false);
   const [busy, setBusy] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -28,9 +30,16 @@ export function AuthForm({ register = false }: { register?: boolean }) {
       const value = (key: string) => String(body.get(key) || "");
       const credentials = { email: value("email"), password: value("password") };
       const result = action === "register"
-        ? await auth.signUp.email({ ...credentials, name: value("name"), role: value("role"), image: value("avatar") || undefined })
+        ? await auth.signUp.email({ ...credentials, name: value("name"), role: value("role") })
         : await auth.signIn.email(credentials);
       if (result.error) throw Error(result.error.message || "Unable to sign in.");
+      if (register && file) {
+        try {
+          await savePhoto(file);
+        } catch {
+          sessionStorage.setItem("photo-retry", "1");
+        }
+      }
       window.location.replace("/dashboard");
     } catch (e) {
       const message = e instanceof Error ? e.message : "Try again.";
@@ -60,7 +69,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
               <label><input className="accent-primary" type="radio" name="role" value="operator" /> Doctor / Clinic</label>
             </fieldset>
             <label>Full name<Input className="mt-1" required name="name" autoComplete="name" maxLength={80} /></label>
-            <label>Profile photo URL (optional)<Input className="mt-1" type="url" name="avatar" pattern="https://.+" placeholder="https://" /></label>
+            <PhotoPicker file={file} onChange={setFile} disabled={busy} />
           </>}
           <label>Email<Input className="mt-1" type="email" name="email" autoComplete="email" required /></label>
           <div className="relative">
@@ -90,4 +99,5 @@ export function AuthForm({ register = false }: { register?: boolean }) {
     </main>
   );
 }
+
 

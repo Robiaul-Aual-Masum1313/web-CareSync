@@ -36,8 +36,8 @@ export function AuthForm({ register = false }: { register?: boolean }) {
       if (register && file) {
         try {
           await savePhoto(file);
-        } catch {
-          sessionStorage.setItem("photo-retry", "1");
+        } catch (error) {
+          sessionStorage.setItem("photo-retry", error instanceof Error ? error.message : "Please try again.");
         }
       }
       window.location.replace("/dashboard");

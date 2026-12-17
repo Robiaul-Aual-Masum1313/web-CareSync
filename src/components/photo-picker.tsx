@@ -84,9 +84,10 @@ export function ProfilePhoto() {
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    if (sessionStorage.getItem("photo-retry")) {
+    const reason = sessionStorage.getItem("photo-retry");
+    if (reason) {
       sessionStorage.removeItem("photo-retry");
-      toast.error("Account created. Your photo wasn’t saved. Please choose it again here.");
+      toast.error("Account created. Your photo wasn’t saved.", { description: reason, duration: 8000 });
     }
   }, []);
 

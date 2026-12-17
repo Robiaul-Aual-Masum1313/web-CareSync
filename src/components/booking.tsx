@@ -31,7 +31,7 @@ export function Booking({ doctorId, slots }: { doctorId: string; slots: Slot[] }
       <h2>Appointment reserved</h2>
       <p className="my-4 break-all">Reference {reference}</p>
       <p>Pending · Unpaid. No payment has been taken.</p>
-      <Link className="mt-5 inline-block font-semibold text-primary underline" href="/dashboard/patient#activity">My appointments</Link>
+      <Link className="mt-5 inline-block font-semibold text-primary underline" href="/dashboard/patient?tab=appointments">My appointments</Link>
     </Card>
   );
 
@@ -100,3 +100,4 @@ export function Booking({ doctorId, slots }: { doctorId: string; slots: Slot[] }
     </Card>
   );
 }
+

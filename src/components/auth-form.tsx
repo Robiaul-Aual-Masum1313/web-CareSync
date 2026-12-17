@@ -45,7 +45,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
           sessionStorage.setItem("photo-retry", error instanceof Error ? error.message : "Please try again.");
         }
       }
-      window.location.replace(sessionStorage.getItem("photo-retry") ? "/dashboard" : destination());
+      window.location.replace(sessionStorage.getItem("photo-retry") ? "/dashboard/" + result.data.user.role + "?tab=profile" : destination());
     } catch (e) {
       const message = e instanceof Error ? e.message : "Try again.";
       setError(message);
@@ -104,6 +104,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
     </main>
   );
 }
+
 
 
 

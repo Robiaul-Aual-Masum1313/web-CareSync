@@ -71,3 +71,8 @@
 @utility shell {
   @apply mx-auto w-full max-w-7xl px-6 md:px-10 lg:px-16;
 }
+
+@layer base {
+  h2 { @apply text-3xl font-semibold tracking-tight md:text-4xl; }
+  section[id] { scroll-margin-top: 1rem; }
+}

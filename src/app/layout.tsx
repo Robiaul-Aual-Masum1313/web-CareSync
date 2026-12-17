@@ -1,4 +1,5 @@
 import { ThemeProvider } from "next-themes";
+import { Header, Footer } from "@/components/site-layout";
 import "./globals.css";
 
 export const metadata = {
@@ -11,9 +12,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" storageKey="caresync-theme" defaultTheme="system" disableTransitionOnChange>
+          <Header />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
   );
 }
+

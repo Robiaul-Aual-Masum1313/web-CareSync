@@ -1,17 +1,14 @@
-import { CalendarDays, Hospital, Video } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
+
+
 import { BookingArt } from "@/components/brand/booking-art";
 import { BookingGuide } from "@/components/booking-guide";
-import { ThemeToggle } from "@/components/theme-toggle";
+
 import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   return (
     <div className="shell flex min-h-dvh flex-col">
-      <header className="flex items-center justify-between border-b py-5 md:py-7">
-        <Logo />
-        <ThemeToggle />
-      </header>
+
       <main className="grid flex-1 items-center gap-6 py-10 md:grid-cols-2 md:py-16">
         <section className="text-center md:text-left">
           <Badge className="gap-2 bg-accent px-4 py-1.5 text-accent-foreground">
@@ -28,11 +25,8 @@ export default function Home() {
         </section>
         <div className="mx-auto w-full max-w-sm md:max-w-xl"><BookingArt /></div>
       </main>
-      <footer className="flex flex-wrap justify-center gap-x-8 gap-y-3 border-t py-7 text-sm font-medium text-muted-foreground md:justify-start">
-        <span className="flex items-center gap-2"><Video size={19} /> Video visits</span>
-        <span className="flex items-center gap-2"><Hospital size={19} /> Clinic visits</span>
-        <span className="flex items-center gap-2"><CalendarDays size={19} /> Online scheduling</span>
-      </footer>
+
     </div>
   );
 }
+

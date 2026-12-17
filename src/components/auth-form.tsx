@@ -12,6 +12,11 @@ import { Card } from "./ui/card";
 import { PhotoPicker, savePhoto } from "./photo-picker";
 import { BookingArt } from "./brand/booking-art";
 
+function destination() {
+  const id = new URLSearchParams(window.location.search).get("doctor");
+  return id && /^[0-9a-f]{24}$/i.test(id) ? "/specialists/" + id : "/dashboard";
+}
+
 export function AuthForm({ register = false }: { register?: boolean }) {
   const [file, setFile] = useState<File | null>(null);
   const [client, setClient] = useState(false);
@@ -40,7 +45,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
           sessionStorage.setItem("photo-retry", error instanceof Error ? error.message : "Please try again.");
         }
       }
-      window.location.replace("/dashboard");
+      window.location.replace(sessionStorage.getItem("photo-retry") ? "/dashboard" : destination());
     } catch (e) {
       const message = e instanceof Error ? e.message : "Try again.";
       setError(message);
@@ -87,7 +92,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
         </form>
         {!register && client && <div className="mt-5 grid justify-center gap-2 text-center text-xs">
           <Button variant="outline" onClick={async () => {
-            const result = await auth.signIn.social({ provider: "google", callbackURL: "/dashboard" });
+            const result = await auth.signIn.social({ provider: "google", callbackURL: destination() });
             if (result.error) toast.error("Google sign-in failed.");
           }}>Continue with Google</Button>
           New Google accounts start as patients.
@@ -99,5 +104,6 @@ export function AuthForm({ register = false }: { register?: boolean }) {
     </main>
   );
 }
+
 
 

@@ -72,7 +72,7 @@ export default async function Specialists({ searchParams }: {
           {!data ? <p role="alert">{invalid ? "Minimum fee must be less than or equal to maximum fee." : "Unable to load results. Check your filters or retry."}</p> : <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <strong>{data.total} specialist{data.total !== 1 && "s"}</strong>
-              {data.demo && <span className="text-sm text-muted-foreground">Demo profiles · Booking opens soon</span>}
+              {data.demo && <span className="text-sm text-muted-foreground">Demo profiles · Practice bookings only</span>}
             </div>
             {!data.items.length && <Card>No results on this page. <Link className="text-primary underline" href="/specialists">Show all specialists</Link></Card>}
             {data.items.map(d => (
@@ -86,10 +86,7 @@ export default async function Specialists({ searchParams }: {
                 </div>
                 <div className="flex flex-wrap items-center gap-4 sm:flex-col sm:items-end">
                   <p><strong className="text-xl">৳{d.fee}</strong> / visit</p>
-                  <details className="max-w-52">
-                    <summary className="cursor-pointer rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground">Visit options</summary>
-                    <p className="mt-2 text-sm">Appointments are not open yet. Check back for clinic and video slots.</p>
-                  </details>
+                  <Link className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground" href={"/specialists/" + d._id}>View profile &amp; book</Link>
                 </div>
               </Card>
             ))}
@@ -104,3 +101,4 @@ export default async function Specialists({ searchParams }: {
     </main>
   );
 }
+

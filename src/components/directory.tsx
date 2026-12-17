@@ -11,7 +11,7 @@ import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 
 type Doctor = {
-  name: string; specialty: string; city: string;
+  _id?: string; name: string; specialty: string; city: string;
   clinic: string; rating: number; fee: number;
 };
 type DirectoryData = { specialists: Doctor[]; departments: string[]; demo: boolean };
@@ -114,7 +114,7 @@ export function Directory() {
           <div role="alert">Couldn’t load specialists. <Button onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Retry</Button></div>
         ) : !data ? <p role="status">Loading specialists…</p> : (
           <>
-            {data.demo && <p className="mt-2 text-sm text-muted-foreground">Demo profiles and ratings. Booking isn’t available yet.</p>}
+            {data.demo && <p className="mt-2 text-sm text-muted-foreground">Demo profiles and ratings. Practice bookings only.</p>}
             {!results.length && <p className="mt-6">No matches. Try a different specialty, name or city.</p>}
             <div className="mt-7 grid gap-5 md:grid-cols-3">
               {results.slice(0, all ? results.length : 3).map(d => (
@@ -127,6 +127,7 @@ export function Directory() {
                   <p className="mt-1 font-medium text-primary">{d.specialty}</p>
                   <p className="my-5 flex gap-2 text-sm text-muted-foreground"><MapPin size={17} className="shrink-0" />{d.clinic}, {d.city}</p>
                   <p className="mt-auto border-t pt-4">Consultation <strong className="float-right">৳{d.fee}</strong></p>
+                  {d._id && <Link href={"/specialists/" + d._id} className="mt-4 font-semibold text-primary underline">View profile &amp; book</Link>}
                 </Card>
               ))}
             </div>
@@ -150,6 +151,7 @@ export function Directory() {
     </>
   );
 }
+
 
 
 

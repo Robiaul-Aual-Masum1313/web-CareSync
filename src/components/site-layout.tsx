@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, Sparkles, X } from "lucide-react";
 import { Logo } from "./brand/logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -25,7 +26,7 @@ export function Header() {
   return (
     <header id="home" className="relative z-10 border-b bg-background">
       <div className="shell flex min-h-20 items-center justify-between gap-3">
-        <a href="/#home" className="mr-auto flex"><Logo /></a>
+        <Link href="/#home" className="mr-auto flex"><Logo /></Link>
         <nav id="navigation" aria-label="Main" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-5 border-b bg-background p-6 text-sm font-semibold shadow-md xl:static xl:mr-auto xl:flex xl:flex-row xl:items-center xl:border-0 xl:p-0 xl:shadow-none`}>
           {links.map(([name, href]) => (
             <a key={name} href={href} onClick={() => setOpen(false)} className="hover:text-primary">{name}</a>
@@ -76,3 +77,4 @@ export function Footer() {
     </footer>
   );
 }
+

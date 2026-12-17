@@ -55,7 +55,7 @@ export function Directory() {
 
   return (
     <>
-      <section className="shell grid items-center gap-10 py-10 md:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-16">
+      <section className="shell grid grid-cols-1 items-center gap-10 py-10 md:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-16">
         <div>
           <p className="flex items-center gap-2 text-sm font-semibold text-primary">
             <span className="size-2 rounded-full bg-primary" /> Online &amp; in-person consultations
@@ -90,7 +90,7 @@ export function Directory() {
             {data?.departments.map(name => {
               const Icon = icons[name] ?? Hospital;
               return (
-                <button key={name} onClick={() => search(name)} className="group relative flex flex-col items-start gap-5 rounded-2xl border bg-card p-4 text-sm font-semibold hover:border-primary sm:text-base">
+                <button key={name} onClick={() => search(name)} className="group relative wrap-anywhere flex flex-col items-start gap-5 rounded-2xl border bg-card p-3 sm:p-4 text-sm font-semibold hover:border-primary sm:text-base">
                   <Icon size={30} className="text-primary" />
                   <ArrowUpRight size={17} className="absolute top-4 right-4 text-muted-foreground group-hover:text-primary" />
                   {name}
@@ -129,9 +129,39 @@ export function Directory() {
                 </Card>
               ))}
             </div>
-          </>
+            {data && (
+        <dl aria-label="Directory coverage" className="grid grid-cols-3 bg-primary py-9 text-center text-primary-foreground">
+          {[
+            ["Specialists", data.specialists.length],
+            ["Departments", data.departments.length],
+            ["Cities", new Set(data.specialists.map(d => d.city)).size],
+          ].map(([label, count]) => (
+            <div key={label} className="flex flex-col-reverse gap-1 text-xs sm:text-base">
+              <dt>{label}</dt>
+              <dd className="text-4xl font-semibold">{count}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </>
         )}
       </section>
+      {data && (
+        <dl aria-label="Directory coverage" className="grid grid-cols-3 bg-primary py-9 text-center text-primary-foreground">
+          {[
+            ["Specialists", data.specialists.length],
+            ["Departments", data.departments.length],
+            ["Cities", new Set(data.specialists.map(d => d.city)).size],
+          ].map(([label, count]) => (
+            <div key={label} className="flex flex-col-reverse gap-1 text-xs sm:text-base">
+              <dt>{label}</dt>
+              <dd className="text-4xl font-semibold">{count}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </>
   );
 }
+
+

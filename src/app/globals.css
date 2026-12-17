@@ -1,24 +1,73 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/dm-sans/latin.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f2faf8;
-  --foreground: #103239;
-  --primary: #006960;
-  --primary-foreground: white;
-  --radius: 0.75rem;
+  --background: #fbfaf5;
+  --foreground: #112f32;
+  --card: #ffffff;
+  --muted: #edf3ef;
+  --muted-foreground: #4e6566;
+  --primary: #00695e;
+  --primary-foreground: #fff;
+  --accent: #d6f2e6;
+  --accent-foreground: #07564e;
+  --border: #d9e2dc;
+  --destructive: #b42332;
+  --ring: #008276;
+  --radius: 0.875rem;
+}
+
+.dark {
+  --background: #0c2023;
+  --foreground: #f0faf6;
+  --card: #163235;
+  --muted: #203d40;
+  --muted-foreground: #b3cbca;
+  --primary: #79e0bf;
+  --primary-foreground: #092d2a;
+  --accent: #183f3a;
+  --accent-foreground: #a3f1d7;
+  --border: #345355;
+  --destructive: #ff989e;
+  --ring: #79e0bf;
 }
 
 @theme inline {
+  --font-sans: "DM Sans Variable", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--muted-foreground);
+  --color-ring: var(--ring);
   --radius-lg: var(--radius);
 }
 
-body {
-  @apply bg-background text-foreground antialiased;
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-ring; }
+  button:enabled { cursor: pointer; }
+  ::selection { @apply bg-accent text-accent-foreground; }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-7xl px-6 md:px-10 lg:px-16;
 }

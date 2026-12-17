@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { SaveSpecialist } from "@/components/save-specialist";
 import { Booking } from "@/components/booking";
 import type { Doctor } from "@/lib/directory";
 import type { Slot } from "@/lib/appointments";
@@ -29,6 +30,7 @@ export default async function Profile({ params }: { params: Promise<{ id: string
           {doctor.bio && <p className="mt-4">{doctor.bio}</p>}
           <p className="my-6 flex gap-2 text-muted-foreground"><MapPin size={20} />{doctor.clinic}, {doctor.city}</p>
           <p className="border-t pt-5">Consultation fee <strong className="float-right">৳{doctor.fee}</strong></p>
+          <SaveSpecialist id={id} />
           {doctor.demo && <p className="mt-6 rounded-xl bg-accent p-4 text-sm text-accent-foreground">Practice booking only. This doctor and clinic are fictional. Use sample information only. No medical visit or charge will follow.</p>}
         </Card>
         <Booking doctorId={id} slots={slots} />
@@ -36,3 +38,4 @@ export default async function Profile({ params }: { params: Promise<{ id: string
     </main>
   );
 }
+

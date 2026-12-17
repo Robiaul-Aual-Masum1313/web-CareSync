@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/current-user";
+import { OperatorDashboard } from "@/components/operator-dashboard";
 import { PatientDashboard } from "@/components/patient-dashboard";
 import { ProfilePhoto } from "@/components/photo-picker";
 import { Card } from "@/components/ui/card";
@@ -8,6 +9,7 @@ export default async function Dashboard({ params }: { params: Promise<{ role: st
   const user = await getUser();
   if ((await params).role !== user.role) redirect("/dashboard/" + user.role);
   if (user.role === "patient") return <PatientDashboard />;
+  if (user.role === "operator") return <OperatorDashboard name={user.name} />;
   return (
     <main className="shell min-h-[60vh] py-16">
       <p className="font-semibold text-primary capitalize">{user.role} dashboard</p>
@@ -20,6 +22,7 @@ export default async function Dashboard({ params }: { params: Promise<{ role: st
     </main>
   );
 }
+
 
 
 

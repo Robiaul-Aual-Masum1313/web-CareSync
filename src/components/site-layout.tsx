@@ -60,8 +60,8 @@ export function Header() {
             <div className="absolute -right-10 top-14 grid w-56 gap-4 rounded-2xl border bg-card p-5 text-sm shadow-lg sm:right-0" onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>
               <span className="truncate font-semibold capitalize">{user.name} · {user.role}</span>
               <Link href={"/dashboard/" + user.role}>Dashboard</Link>
-              <Link href={"/dashboard/" + user.role + (user.role === "patient" ? "?tab=appointments" : "#activity")}>{user.role === "operator" ? "Schedule queue" : "My appointments"}</Link>
-              <Link href={"/dashboard/" + user.role + (user.role === "patient" ? "?tab=profile" : "#profile")}>Profile settings</Link>
+              <Link href={"/dashboard/" + user.role + (user.role === "patient" ? "?tab=appointments" : user.role === "operator" ? "?tab=queue" : "#activity")}>{user.role === "operator" ? "Schedule queue" : "My appointments"}</Link>
+              <Link href={"/dashboard/" + user.role + (user.role !== "admin" ? "?tab=profile" : "#profile")}>Profile settings</Link>
               <button className="text-left font-semibold text-primary" onClick={async () => {
                 const result = await auth.signOut();
                 if (result.error) return toast.error("Unable to sign out.");
@@ -119,6 +119,7 @@ export function Footer() {
     </footer>
   );
 }
+
 
 
 

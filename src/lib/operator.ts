@@ -2,6 +2,7 @@ import { auth } from "./auth";
 import type { Slot } from "./appointments";
 
 export type Practice = {
+  hasCredential?: boolean; reviewReason?: string;
   name: string; city: string; clinic: string; specialty: string; qualifications: string;
   bio: string; registration: string; fee: number; verified: boolean; active: boolean; reviewStatus: string;
 };
@@ -14,7 +15,7 @@ export type Stats = {
   totalAppointments: number; totalRevenue: number; completed: number; averageRating: number | null;
   monthly: { month: string; volume: number; revenue: number }[];
 };
-export type Workspace = { profile: Practice | null; slots: SessionSlot[]; visits: Visit[]; stats: Stats };
+export type Workspace = { departments: string[]; profile: Practice | null; slots: SessionSlot[]; visits: Visit[]; stats: Stats };
 
 export async function operatorRequest(path: string, method = "GET", body?: object, jwt?: string) {
   const token = jwt || (await auth.token()).data?.token;
@@ -36,7 +37,7 @@ export async function loadWorkspace(): Promise<Workspace> {
   const [account, slots, visits, stats] = await Promise.all(
     ["operator/profile", "slots", "operator/visits", "analytics/operator"].map(path => operatorRequest(path, "GET", undefined, jwt)),
   );
-  return { profile: account.profile, slots: slots.items, visits: visits.items, stats };
+  return { departments: account.departments, profile: account.profile, slots: slots.items, visits: visits.items, stats };
 }
 
 export type Save = (path: string, method: string, message: string, body?: object) => Promise<boolean>;

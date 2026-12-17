@@ -93,7 +93,7 @@ export function OperatorDashboard({ name }: { name: string }) {
               <Link href="/dashboard/operator?tab=schedule" className="font-semibold text-primary underline">Manage schedule</Link>
             </Card>
           </>}
-          {tab === "profile" && <PracticeForm profile={profile} save={save} />}
+          {tab === "profile" && <PracticeForm departments={data.departments} profile={profile} save={save} />}
           {tab === "schedule" && profile?.active && <Schedule profile={profile} slots={slots} save={save} />}
           {tab === "queue" && <Queue visits={visits} now={now} save={save} />}
           {tab === "analytics" && <Card>
@@ -110,4 +110,3 @@ export function OperatorDashboard({ name }: { name: string }) {
     </main>
   );
 }
-

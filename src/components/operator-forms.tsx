@@ -8,16 +8,40 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { ProfilePhoto } from "./photo-picker";
 
-export function PracticeForm({ profile, save }: { profile: Practice | null; save: Save }) {
+export function PracticeForm({ departments, profile, save }: { departments: string[]; profile: Practice | null; save: Save }) {
+  const [error, setError] = useState("");
   return (
     <Card>
       <p className="mb-5 text-muted-foreground">Submitting your details sends the listing for review. Changes to an approved profile require a new review.</p>
       <form className="grid gap-5 text-sm font-semibold sm:grid-cols-2" onSubmit={async e => {
         e.preventDefault();
         const data = Object.fromEntries(new FormData(e.currentTarget));
+        const file = data.credential;
+        delete data.credential;
+        setError("");
+        if (file instanceof File && file.size) {
+          if (file.size > 2097152) return setError("Choose an image up to 2 MB.");
+          const reader = new FileReader();
+          const result = await new Promise<string>(resolve => {
+            reader.onloadend = () => resolve(String(reader.result).split(",")[1]);
+            reader.readAsDataURL(file);
+          });
+          if (!result) return setError("Unable to read the certificate.");
+          data.credential = result;
+        }
         await save("operator/profile", "PUT", "Profile submitted for review", { ...data, fee: Number(data.fee) });
       }}>
-        {([["specialty","Department"],["clinic","Clinic"],["city","City"],["qualifications","Qualifications"],["registration","Medical registration number"]] as const)
+        {profile?.reviewReason && <p className="sm:col-span-2">Reviewer feedback — {profile.reviewReason}</p>}
+        <label>Department<select required name="specialty" defaultValue={profile?.specialty || ""} className="mt-2 block min-h-11 w-full rounded-xl border bg-card px-3">
+          <option value="">Choose a department</option>
+          {departments.map(name => <option key={name}>{name}</option>)}
+        </select></label>
+        <label className="min-w-0">Certificate for admin review
+          <Input type="file" name="credential" required={!profile?.hasCredential} accept="image/jpeg,image/png,image/webp" />
+          {profile?.hasCredential && "Leave blank to keep your certificate. "}Use a sample JPG, PNG or WebP up to 2 MB.
+        </label>
+        {error && <p role="alert">{error}</p>}
+        {([["clinic","Clinic"],["city","City"],["qualifications","Qualifications"],["registration","Medical registration number"]] as const)
           .map(([key, label]) => <label key={key}>{label}<Input required maxLength={120} className="mt-2" name={key} defaultValue={profile?.[key]} /></label>)}
         <label>Standard fee (৳)<Input className="mt-2" type="number" min={1} max={10000000} required name="fee" defaultValue={profile?.fee} /></label>
         <label className="sm:col-span-2">Professional bio<textarea name="bio" required maxLength={800} rows={4} className="mt-2 block w-full rounded-xl border border-input p-3 font-normal" defaultValue={profile?.bio} /></label>

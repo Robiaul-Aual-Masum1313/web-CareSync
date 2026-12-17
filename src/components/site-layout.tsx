@@ -11,8 +11,8 @@ import { Button } from "./ui/button";
 
 const links = [
   ["Home", "/#home"],
-  ["Find Specialists", "/#specialists"],
-  ["Clinics & Departments", "/#departments"],
+  ["Find Specialists", "/specialists"],
+  ["Clinics & Departments", "/clinics"],
   ["How It Works", "/#how"],
 ];
 
@@ -99,6 +99,7 @@ export function Footer() {
           <small>© {new Date().getFullYear()} CareSync</small>
         </div>
         <nav aria-label="Footer" className="grid gap-2 text-sm font-medium">
+          <Link href="/about">About Us</Link>
           {links.map(([name, href]) => <a key={name} className="hover:underline" href={href}>{name}</a>)}
         </nav>
         <div className="flex flex-col items-start gap-2 text-sm font-medium">
@@ -117,5 +118,6 @@ export function Footer() {
     </footer>
   );
 }
+
 
 

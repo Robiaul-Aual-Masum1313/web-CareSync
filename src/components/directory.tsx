@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
@@ -105,9 +106,9 @@ export function Directory() {
       <section id="specialists" className="shell py-14">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="wrap-anywhere" aria-live="polite">{query ? "Results for “" + query + "”" : all ? "All specialists" : "Featured specialists"}</h2>
-          {data && <Button variant="outline" onClick={() => {
-            setAll(!all || !!query); setQuery(""); setTerm("");
-          }}>{query ? "Clear search" : all ? "Show featured" : "View all specialists"}</Button>}
+          {data && (query ? <Button variant="outline" onClick={() => {
+            setAll(false); setQuery(""); setTerm("");
+          }}>Clear search</Button> : <Link href="/specialists" className="rounded-full border bg-card px-6 py-3 font-semibold hover:bg-muted">View all specialists</Link>)}
         </div>
         {failed ? (
           <div role="alert">Couldn’t load specialists. <Button onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Retry</Button></div>
@@ -149,5 +150,6 @@ export function Directory() {
     </>
   );
 }
+
 
 

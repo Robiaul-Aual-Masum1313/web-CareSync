@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { auth } from "@/lib/auth";
 import { toast } from "sonner";
 import Link from "next/link";
@@ -20,13 +20,6 @@ export function Header() {
   const { data, isPending } = auth.useSession();
   const user = data?.user;
   const [open, setOpen] = useState(false);
-  const [feature, setFeature] = useState("");
-  const dialog = useRef<HTMLDialogElement>(null);
-  function preview(name: string) {
-    setFeature(name);
-    dialog.current?.showModal();
-  }
-
   return (
     <header id="home" className="relative z-10 border-b bg-background">
       <div className="shell flex min-h-20 items-center justify-between gap-3">
@@ -35,9 +28,9 @@ export function Header() {
           {links.map(([name, href]) => (
             <a key={name} href={href} onClick={() => setOpen(false)} className="hover:text-primary">{name}</a>
           ))}
-          <button className="flex items-center gap-1 text-primary" onClick={() => preview("AI Health Assistant")}>
+          {(!user || user.role === "patient") && <Link className="flex items-center gap-1 text-primary" href={user ? "/dashboard/patient?tab=assistant" : "/login?assistant=1"} onClick={() => setOpen(false)}>
             <Sparkles size={16} /> AI Health Assistant
-          </button>
+          </Link>}
           {!isPending && !user && <div className="flex gap-5 sm:hidden">
             <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
             <Link href="/register" onClick={() => setOpen(false)}>Register</Link>
@@ -80,11 +73,7 @@ export function Header() {
           {open ? <X /> : <Menu />}
         </Button>
       </div>
-      <dialog ref={dialog} aria-labelledby="feature" className="m-auto w-[min(90vw,26rem)] rounded-3xl bg-card p-7 text-foreground backdrop:bg-black/40">
-        <h2 id="feature" className="text-2xl font-bold">{feature}</h2>
-        <p className="my-5">This feature isn’t available in the preview. You can explore sample specialist profiles without an account.</p>
-        <Button onClick={() => dialog.current?.close()}>Close</Button>
-      </dialog>
+
     </header>
   );
 }

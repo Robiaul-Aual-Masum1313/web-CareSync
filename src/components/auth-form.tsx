@@ -13,6 +13,7 @@ import { PhotoPicker, savePhoto } from "./photo-picker";
 import { BookingArt } from "./brand/booking-art";
 
 function destination() {
+  if (new URLSearchParams(window.location.search).get("assistant") === "1") return "/dashboard/patient?tab=assistant";
   const id = new URLSearchParams(window.location.search).get("doctor");
   return id && /^[0-9a-f]{24}$/i.test(id) ? "/specialists/" + id : "/dashboard";
 }
@@ -104,7 +105,3 @@ export function AuthForm({ register = false }: { register?: boolean }) {
     </main>
   );
 }
-
-
-
-

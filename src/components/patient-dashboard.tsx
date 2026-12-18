@@ -1,6 +1,7 @@
 "use client";
 import { HealthAssistant } from "./health-assistant";
 
+import { useDashboardSync } from "@/lib/use-dashboard-sync";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -39,6 +40,8 @@ export function PatientDashboard() {
   const [failed, setFailed] = useState(false);
   const [now, setNow] = useState(0);
   const refresh = () => { setFailed(false); setAttempt(n => n + 1); };
+
+  useDashboardSync(["overview", "appointments", "history", "payments"].includes(tab), data, dashboard, setData);
 
   useEffect(() => {
     let active = true;

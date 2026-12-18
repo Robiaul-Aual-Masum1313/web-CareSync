@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useDashboardSync } from "@/lib/use-dashboard-sync";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CalendarDays, ChartColumn, ClipboardList, LayoutGrid, UserRound } from "lucide-react";
@@ -26,6 +27,8 @@ export function OperatorDashboard({ name }: { name: string }) {
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [now, setNow] = useState(0);
+
+  useDashboardSync(!busy && tab !== "profile", data, loadWorkspace, setData);
 
   useEffect(() => {
     let active = true;

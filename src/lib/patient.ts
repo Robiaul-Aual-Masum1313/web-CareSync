@@ -42,11 +42,12 @@ export async function dashboard(): Promise<DashboardData> {
   return { ...profile, items: visits.items, payments: payments.items };
 }
 
-export async function receipt(id: string) {
+export async function downloadInvoice(id: string) {
   const response = await request("patient/payments/" + id + "/receipt", await token());
+  if (!response.headers.get("content-type")?.includes("application/pdf")) throw Error("PDF unavailable.");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(await response.blob());
-  link.download = "CareSync-" + id + ".txt";
+  link.download = "CareSync-" + id + ".pdf";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }

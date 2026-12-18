@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sparkles, CalendarDays, ClipboardList, CreditCard, Heart, LayoutGrid, Plus, UserRound } from "lucide-react";
 import { toast } from "sonner";
-import { account, dashboard, receipt, type DashboardData } from "@/lib/patient";
+import { account, dashboard, downloadInvoice, type DashboardData } from "@/lib/patient";
 import { VisitDocument } from "./visit-document";
 import { day, time, patientRequest } from "@/lib/appointments";
 import { PatientProfile } from "./patient-profile";
@@ -34,6 +34,7 @@ export function PatientDashboard() {
   const cancelled = params.get("checkout") === "cancelled";
   const [tab, title] = sections.find(([key]) => key === params.get("tab")) || sections[0];
   const [data, setData] = useState<DashboardData>();
+  const [downloading, setDownloading] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
   const [now, setNow] = useState(0);
@@ -45,7 +46,7 @@ export function PatientDashboard() {
       if (verify && /^[a-f0-9]{24}$/i.test(verify)) {
         try {
           const result = await patientRequest("/" + verify + "/checkout", "POST", { verify: true });
-          if (active && result.paid) toast.success("Payment verified. Your receipt is available below.");
+          if (active && result.paid) toast.success("Payment verified. Your PDF invoice is available below.");
           else if (active) toast.info("Payment unconfirmed. Check your appointments before retrying.");
         } catch {
           if (active) toast.error("Verification unavailable. Refresh to check your payment.");
@@ -173,7 +174,12 @@ export function PatientDashboard() {
                 <article key={payment._id} className="flex flex-wrap items-center justify-between gap-4 border-b py-4 last:border-0">
                   <div className="break-all"><strong>{payment.currency} {payment.amount} · {payment.status}</strong>
                     <p>{day(payment.createdAt)} · {payment.transactionId}</p><small>Appointment {payment.appointmentId}</small></div>
-                  {payment.status === "Paid" && <Button variant="outline" onClick={() => receipt(payment._id).catch(() => toast.error("Receipt unavailable."))}>Download receipt</Button>}
+                  {payment.status === "Paid" && <Button variant="outline" disabled={!!downloading} onClick={async () => {
+                    setDownloading(payment._id);
+                    try { await downloadInvoice(payment._id); }
+                    catch { toast.error("Could not download the invoice. Please try again."); }
+                    finally { setDownloading(""); }
+                  }}>{downloading === payment._id ? "Preparing PDF…" : "Download PDF invoice"}</Button>}
                 </article>
               )))}
           </Card>

@@ -28,6 +28,8 @@ function href(key: string) {
 
 export function PatientDashboard() {
   const params = useSearchParams();
+  const verify = params.get("verify");
+  const cancelled = params.get("checkout") === "cancelled";
   const [tab, title] = sections.find(([key]) => key === params.get("tab")) || sections[0];
   const [data, setData] = useState<DashboardData>();
   const [attempt, setAttempt] = useState(0);
@@ -37,12 +39,26 @@ export function PatientDashboard() {
 
   useEffect(() => {
     let active = true;
-    dashboard().then(result => {
+    async function load() {
+      if (verify && /^[a-f0-9]{24}$/i.test(verify)) {
+        try {
+          const result = await patientRequest("/" + verify + "/checkout", "POST", { verify: true });
+          if (active && result.paid) toast.success("Payment verified. Your receipt is available below.");
+          else if (active) toast.info("Payment unconfirmed. Check your appointments before retrying.");
+        } catch {
+          if (active) toast.error("Verification unavailable. Refresh to check your payment.");
+        }
+      } else if (active && cancelled) {
+        toast.info("Checkout closed. Your appointment is still reserved.");
+      }
+      return dashboard();
+    }
+    load().then(result => {
       if (active) { setNow(Date.now()); setData(result); }
     }).catch(() => { if (active) setFailed(true); });
     const timer = setInterval(() => setNow(Date.now()), 30000);
     return () => { active = false; clearInterval(timer); };
-  }, [attempt]);
+  }, [attempt, verify, cancelled]);
 
   if (failed) return <main className="shell py-16" role="alert">Unable to load your dashboard. <Button onClick={refresh}>Retry</Button></main>;
   if (!data) return <main role="status" className="shell min-h-[65vh] py-16">Loading your dashboard…</main>;
@@ -163,5 +179,3 @@ export function PatientDashboard() {
     </main>
   );
 }
-
-

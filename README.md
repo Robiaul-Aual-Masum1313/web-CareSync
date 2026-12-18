@@ -1,57 +1,109 @@
-# CareSync web
+# CareSync – Healthcare Appointment Platform
 
-[CareSync](https://web-caresync.vercel.app/) is a Next.js and TypeScript appointment booking demo for patients, specialists and administrators. The [Express API](https://api-caresync.vercel.app/api/health) runs separately.
+CareSync helps patients find specialists, compare consultation fees and reserve appointments across Bangladesh. Doctors manage their schedules and consultations in the same web app, while administrators review credentials and oversee bookings.
 
-## Features
+## 🌐 Live Website
 
-- Patients can filter the directory by condition, department, city and fee, save profiles, book a time, pay through Stripe test Checkout and download PDF invoices.
-- Operators can submit credentials, manage slots, review their patient queue, issue consultation notes and track earnings.
-- Administrators review applications, manage departments and accounts, and audit appointments and transactions.
-- Gemini matches fictional examples to listed departments. Keyword search is labeled when the service is unavailable. Use fictional data only.
+[Visit CareSync](https://web-caresync.vercel.app/) · [Find specialists](https://web-caresync.vercel.app/specialists) · [Sign in](https://web-caresync.vercel.app/login)
 
-## Reviewer access
+## ✨ Key Features
 
-[Sign in](https://web-caresync.vercel.app/login) with the matching password supplied privately by the project owner. Please use fictional data only.
+### Patients
 
-| Role | Email | Starting point |
-| --- | --- | --- |
-| Patient | patient@caresync.com | [Bookings](https://web-caresync.vercel.app/dashboard/patient?tab=appointments) |
-| Doctor / operator | doctor@caresync.com | [Practice profile](https://web-caresync.vercel.app/dashboard/operator?tab=profile) |
-| Administrator | admin@caresync.com | [Applications](https://web-caresync.vercel.app/dashboard/admin?tab=doctors) |
+- Search by doctor, clinic or condition. Filter by department, city and fee range, then sort by price or rating.
+- Save favorite specialists and book in-person or online consultations in Bangladesh time.
+- Pay through Stripe Checkout in test mode, track appointment status and download PDF invoices.
+- Review consultation notes and prescriptions, then rate completed visits.
+- Explore departments with the Gemini assistant using fictional examples. Each suggestion links to matching CareSync profiles.
 
-The reviewer operator starts without an approved profile. Submit fictional credentials and a sample certificate for review. Approval publishes the profile and switches the directory from demo listings to approved operators. Add future slots before testing a booking. The [registration page](https://web-caresync.vercel.app/register) also supports separate patient and operator accounts.
+### Doctors and clinic operators
 
-## Local development
+- Create a professional profile, list conditions treated and submit credentials for review.
+- Set consultation hours, fees and visit types. Manage upcoming slots and the patient queue.
+- Record attendance, review previous visits with the same patient and issue consultation notes.
+- Track appointment volume, earnings and patient ratings.
 
-Use Node.js 24 and npm. Run these commands in PowerShell from the frontend repository.
+### Administrators
 
-```powershell
+- Review applications, inspect certificates and approve or revoke verification.
+- Manage departments, user roles and suspended accounts.
+- Monitor bookings, payment records, revenue and the most frequently booked specialties.
+
+CareSync supports email and Google sign-in, profile photos, responsive layouts and a persistent light or dark theme.
+
+> **Demo use** — Use fictional information and Stripe test cards. Online appointments reserve time without hosting a video call. The assistant helps with directory searches and cannot replace medical advice.
+
+## 🛠️ Technology Stack
+
+| Area | Technologies |
+| --- | --- |
+| Framework | Next.js 16 App Router, React 19, TypeScript |
+| Styling | Tailwind CSS 4, shadcn/ui, Lucide React |
+| Themes and notifications | next-themes, Sonner |
+| Authentication | Better Auth React client, JWT, Google OAuth |
+| API integration | Fetch API, Next.js rewrites |
+| Hosting | Vercel |
+
+## 📦 Installation Instructions
+
+Use Node.js 24, npm and Git. Start the [CareSync API](https://github.com/Robiaul-Aual-Masum1313/api-CareSync) on port 5000 in a separate terminal.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Robiaul-Aual-Masum1313/web-CareSync.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd web-CareSync
+```
+
+### 3. Install Dependencies
+
+```bash
 npm ci
-if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
+```
+
+### 4. Configure Environment Variables
+
+Copy `.env.example` to `.env.local` in the project root and set the API origin.
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+Use the origin without a trailing slash or `/api`. Next.js forwards `/api/auth/*` to the backend. Set the backend's `CLIENT_ORIGIN` to `http://localhost:3000` so both applications agree on the frontend URL.
+
+Only the public API URL belongs in this project. Configure database credentials, authentication secrets and provider keys on the backend.
+
+### 5. Run the Development Server
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000. Set NEXT_PUBLIC_API_URL to the API origin. Only put public values in NEXT_PUBLIC_ variables.
+Open [localhost:3000](http://localhost:3000). If the directory is empty, follow the API's seed instructions to add fictional specialists.
 
-Run `npm run lint`, `npm run typecheck` and `npm run build` before release. Use `npm start` to serve the production build.
+## 🚀 Build for Production
 
-## Design system
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
 
-Use the semantic utilities in src/app/globals.css so components adapt to both themes. The shell utility centers content and adjusts horizontal padding. Use font-sans for interface text and font-display with italic for short editorial accents.
+For the hosted frontend, set `NEXT_PUBLIC_API_URL=https://api-caresync.vercel.app` in Vercel before building. Rebuild after changing this value.
 
-- Logo and BookingArt live in src/components/brand.
-- Button defaults to type="button". Use type="submit" for form actions and provide an accessible name for icon buttons.
-- Input accepts native input props. Pair each field with a label, and connect errors with aria-describedby and aria-invalid.
-- Card and Badge accept className overrides through cn.
-- ThemeToggle follows the system preference until the user chooses a theme. The choice persists under caresync-theme.
+## 🔗 Project Repositories
 
-## Demo walkthrough
+- [Frontend – Next.js](https://github.com/Robiaul-Aual-Masum1313/web-CareSync)
+- [Backend – Express and MongoDB](https://github.com/Robiaul-Aual-Masum1313/api-CareSync)
 
-1. Start with [Find Specialists](https://web-caresync.vercel.app/specialists). Try the department and fee filters, open a profile, save it, and reserve a time.
-2. Use Stripe sandbox Checkout with [Stripe test data](https://docs.stripe.com/testing). Check the confirmed visit and download its PDF from Payment history. Closing Checkout leaves an unpaid booking that can be cancelled.
-3. Try a fictional example in AI Health Assistant. Recommendations link to the current directory. The assistant is for educational use only.
-4. Review the operator queue and analytics. For administrators, inspect verification requests, accounts, departments, appointments and payment records.
+## 👨‍💻 Project Information
 
-## Deployment
-
-Start the [CareSync API](https://github.com/Robiaul-Aual-Masum1313/api-CareSync) before local testing. On Vercel, set NEXT_PUBLIC_API_URL to https://api-caresync.vercel.app before building. The frontend proxies authentication requests to the API. Keep all provider keys on the backend.
+- **Developer** — [@Robiaul-Aual-Masum1313](https://github.com/Robiaul-Aual-Masum1313)
+- **Project** — CareSync web application
+- **Locale** — Bangladesh · Asia/Dhaka · BDT

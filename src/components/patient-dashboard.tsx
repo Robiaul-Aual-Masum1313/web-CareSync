@@ -1,9 +1,10 @@
 "use client";
+import { HealthAssistant } from "./health-assistant";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarDays, ClipboardList, CreditCard, Heart, LayoutGrid, Plus, UserRound } from "lucide-react";
+import { Sparkles, CalendarDays, ClipboardList, CreditCard, Heart, LayoutGrid, Plus, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { account, dashboard, receipt, type DashboardData } from "@/lib/patient";
 import { VisitDocument } from "./visit-document";
@@ -16,6 +17,7 @@ import { Card } from "./ui/card";
 const sections = [
   ["overview", "Overview", LayoutGrid],
   ["appointments", "My appointments", CalendarDays],
+  ["assistant", "AI Health Assistant", Sparkles],
   ["payments", "Payment history", CreditCard],
   ["history", "Consultation history", ClipboardList],
   ["saved", "Saved specialists", Heart],
@@ -126,6 +128,7 @@ export function PatientDashboard() {
           </div>
         ) : (
           <Card className="min-w-0 sm:p-7">
+            {tab === "assistant" && <HealthAssistant />}
             {tab === "appointments" && <PatientVisits items={items} now={now} refresh={refresh} />}
             {tab === "profile" && <PatientProfile profile={profile} refresh={refresh} />}
             {tab === "saved" && (!specialists.length ? <p>No saved specialists. Select “Save specialist” on a doctor’s profile to bookmark it.</p> :

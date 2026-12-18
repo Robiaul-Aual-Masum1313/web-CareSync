@@ -7,7 +7,7 @@ import { Input } from "./ui/input";
 export type Row = {
   _id: string; name: string; count: number; email: string; role: string; suspended: boolean;
   specialty: string; city: string; clinic: string; registration: string; qualifications: string;
-  bio: string; verified: boolean; active: boolean; updatedAt: string; reviewStatus: string;
+  conditions?: string; bio: string; verified: boolean; active: boolean; updatedAt: string; reviewStatus: string;
   reviewReason: string; hasCredential: boolean; doctorName: string; start: string; mode: string;
   fee: number; paymentStatus: string; status: string; patientId: string; transactionId: string;
   appointmentId: string; createdAt: string; amount: number; currency: string;
@@ -64,6 +64,7 @@ export function Review({ row, change }: Props) {
     <p>{row.specialty} · {row.clinic}, {row.city} · ৳{row.fee}</p>
     <p>{row.qualifications} · Registration {row.registration}</p>
     <p className="my-2 text-muted-foreground">{row.bio}</p>
+    {row.conditions && <p>Conditions treated — {row.conditions}</p>}
     {row.reviewReason && <p>Feedback — {row.reviewReason}</p>}
     {row.hasCredential ? <Button variant="outline" onClick={() => image ? setImage("") : view()}>{image ? "Hide certificate" : "View certificate"}</Button> : <p>Certificate missing</p>}
     {/* eslint-disable-next-line @next/next/no-img-element */}

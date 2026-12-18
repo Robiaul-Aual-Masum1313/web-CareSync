@@ -26,6 +26,7 @@ export default async function Profile({ params }: { params: Promise<{ id: string
           </div>
           <p className="font-semibold text-primary">{doctor.specialty}</p>
           <h1 className="my-2 text-3xl font-bold tracking-tight">Dr. {doctor.name}</h1>
+          {!doctor.demo && <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">Verified specialist</span>}
           {doctor.qualifications && <p>{doctor.qualifications}</p>}
           {doctor.bio && <p className="mt-4">{doctor.bio}</p>}
           <p className="my-6 flex gap-2 text-muted-foreground"><MapPin size={20} />{doctor.clinic}, {doctor.city}</p>
@@ -38,4 +39,3 @@ export default async function Profile({ params }: { params: Promise<{ id: string
     </main>
   );
 }
-

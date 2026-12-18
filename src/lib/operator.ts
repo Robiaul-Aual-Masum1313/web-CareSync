@@ -2,7 +2,7 @@ import { auth } from "./auth";
 import type { Slot } from "./appointments";
 
 export type Practice = {
-  hasCredential?: boolean; reviewReason?: string;
+  conditions?: string; hasCredential?: boolean; reviewReason?: string;
   name: string; city: string; clinic: string; specialty: string; qualifications: string;
   bio: string; registration: string; fee: number; verified: boolean; active: boolean; reviewStatus: string;
 };

@@ -44,6 +44,9 @@ export function PracticeForm({ departments, profile, save }: { departments: stri
         {([["clinic","Clinic"],["city","City"],["qualifications","Qualifications"],["registration","Medical registration number"]] as const)
           .map(([key, label]) => <label key={key}>{label}<Input required maxLength={120} className="mt-2" name={key} defaultValue={profile?.[key]} /></label>)}
         <label>Standard fee (৳)<Input className="mt-2" type="number" min={1} max={10000000} required name="fee" defaultValue={profile?.fee} /></label>
+        <label className="sm:col-span-2">Conditions treated (optional)
+          <Input className="mt-2" name="conditions" maxLength={300} defaultValue={profile?.conditions} placeholder="List conditions separated by commas" />
+        </label>
         <label className="sm:col-span-2">Professional bio<textarea name="bio" required maxLength={800} rows={4} className="mt-2 block w-full rounded-xl border border-input p-3 font-normal" defaultValue={profile?.bio} /></label>
         <Button type="submit">Submit for review</Button>
       </form>

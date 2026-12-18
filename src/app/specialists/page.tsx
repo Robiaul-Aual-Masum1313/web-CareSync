@@ -40,7 +40,7 @@ export default async function Specialists({ searchParams }: {
             <strong className="flex items-center gap-2"><SlidersHorizontal size={18} /> Filters</strong>
             <Link href="/specialists" className="text-sm font-medium text-primary underline">Reset</Link>
           </div>
-          <label className={label}>Search<Input name="q" maxLength={100} type="search" defaultValue={value("q")} placeholder="Name or clinic" /></label>
+          <label className={label}>Search<Input name="q" maxLength={100} type="search" defaultValue={value("q")} placeholder="Name, condition or clinic" /></label>
           {value("clinic") && <label className={label}>Clinic<Input name="clinic" defaultValue={value("clinic")} /></label>}
           <label className={label}>Department
             <select className={select} name="department" defaultValue={value("department")}>
@@ -81,6 +81,7 @@ export default async function Specialists({ searchParams }: {
                 <div className="min-w-0 flex-1 basis-48">
                   <p className="text-sm font-semibold text-primary">{d.specialty}</p>
                   <h2 className="my-1 text-xl md:text-2xl">Dr. {d.name}</h2>
+                  {!data.demo && <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">Verified specialist</span>}
                   <p className="flex items-center gap-1 text-sm"><Star size={15} className="fill-amber-400 text-amber-500" />{d.rating} / 5</p>
                   <p className="mt-3 flex gap-2 text-sm text-muted-foreground"><MapPin size={17} />{d.clinic}, {d.city}</p>
                 </div>
@@ -101,4 +102,3 @@ export default async function Specialists({ searchParams }: {
     </main>
   );
 }
-

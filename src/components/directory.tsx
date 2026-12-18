@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
@@ -24,9 +25,7 @@ export function Directory() {
   const [data, setData] = useState<DirectoryData>();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [term, setTerm] = useState("");
-  const [query, setQuery] = useState("");
-  const [all, setAll] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -44,15 +43,16 @@ export function Directory() {
     return () => { active = false; clearTimeout(timer); controller.abort(); };
   }, [attempt]);
 
-  function search(value: string) {
-    setTerm(value);
-    setQuery(value.trim());
-    setAll(true);
-    document.getElementById("specialists")?.scrollIntoView();
+  function searchHref(value: string) {
+    const query = value.trim();
+    if (!query) return "/specialists";
+    const matches = (name: string) => name.toLowerCase() === query.toLowerCase();
+    const department = data?.departments.find(matches);
+    if (department) return "/specialists?department=" + encodeURIComponent(department);
+    const city = data?.specialists.find(d => matches(d.city))?.city;
+    if (city) return "/specialists?location=" + encodeURIComponent(city);
+    return "/specialists?q=" + encodeURIComponent(query);
   }
-  const results = data?.specialists.filter(d =>
-    [d.name, d.specialty, d.city, d.clinic].some(s => s.toLowerCase().includes(query.toLowerCase()))
-  ) ?? [];
 
   return (
     <>
@@ -66,13 +66,16 @@ export function Directory() {
             <span className="font-display text-[1.16em] font-normal tracking-tight text-primary italic">made simple.</span>
           </h1>
           <p className="my-6 max-w-md text-lg text-muted-foreground">Find a doctor near you. Compare consultation fees and choose between a clinic visit and a video call.</p>
-          <form role="search" onSubmit={e => { e.preventDefault(); search(term); }} className="flex items-center gap-2 rounded-full border bg-card p-2 pl-5 shadow-sm focus-within:ring-2 focus-within:ring-ring">
+          <form role="search" action="/specialists" onSubmit={e => {
+            e.preventDefault();
+            router.push(searchHref(String(new FormData(e.currentTarget).get("q") ?? "")));
+          }} className="flex items-center gap-2 rounded-full border bg-card p-2 pl-5 shadow-sm focus-within:ring-2 focus-within:ring-ring">
             <Search size={20} aria-hidden className="shrink-0 text-muted-foreground" />
-            <input type="search" aria-label="Doctor, specialty or city" placeholder="Doctor, specialty or city" className="min-w-0 flex-1 outline-none! placeholder:text-muted-foreground" value={term} onChange={e => setTerm(e.target.value)} />
+            <input type="search" aria-label="Doctor, specialty or city" placeholder="Doctor, specialty or city" className="min-w-0 flex-1 outline-none! placeholder:text-muted-foreground" name="q" maxLength={100} />
             <Button type="submit" className="px-4 sm:px-6">Search</Button>
           </form>
           <p className="mt-4 text-sm text-muted-foreground">Try {["Cardiology", "Dhaka", "Pediatrics"].map(value => (
-            <button key={value} onClick={() => search(value)} className="ml-2 font-medium text-primary hover:underline">{value}</button>
+            <Link key={value} href={searchHref(value)} className="ml-2 font-medium text-primary hover:underline">{value}</Link>
           ))}</p>
         </div>
         <div className="relative mx-auto w-full max-w-[490px] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
@@ -91,11 +94,11 @@ export function Directory() {
             {data?.departments.map(name => {
               const Icon = icons[name] ?? Hospital;
               return (
-                <button key={name} onClick={() => search(name)} className="group relative wrap-anywhere flex flex-col items-start gap-5 rounded-2xl border bg-card p-3 sm:p-4 text-sm font-semibold hover:border-primary sm:text-base">
+                <Link key={name} href={"/specialists?department=" + encodeURIComponent(name)} className="group relative wrap-anywhere flex flex-col items-start gap-5 rounded-2xl border bg-card p-3 sm:p-4 text-sm font-semibold hover:border-primary sm:text-base">
                   <Icon size={30} className="text-primary" />
                   <ArrowUpRight size={17} className="absolute top-4 right-4 text-muted-foreground group-hover:text-primary" />
                   {name}
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -105,19 +108,17 @@ export function Directory() {
 
       <section id="specialists" className="shell py-14">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="wrap-anywhere" aria-live="polite">{query ? "Results for “" + query + "”" : all ? "All specialists" : "Featured specialists"}</h2>
-          {data && (query ? <Button variant="outline" onClick={() => {
-            setAll(false); setQuery(""); setTerm("");
-          }}>Clear search</Button> : <Link href="/specialists" className="rounded-full border bg-card px-6 py-3 font-semibold hover:bg-muted">View all specialists</Link>)}
+          <h2 className="wrap-anywhere">Featured specialists</h2>
+          {data && <Link href="/specialists" className="rounded-full border bg-card px-6 py-3 font-semibold hover:bg-muted">View all specialists</Link>}
         </div>
         {failed ? (
           <div role="alert">Couldn’t load specialists. <Button onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Retry</Button></div>
         ) : !data ? <p role="status">Loading specialists…</p> : (
           <>
             {data.demo && <p className="mt-2 text-sm text-muted-foreground">Demo profiles and ratings. Practice bookings only.</p>}
-            {!results.length && <p className="mt-6">No matches. Try a different specialty, name or city.</p>}
+            {!data.specialists.length && <p className="mt-6">No specialists available yet.</p>}
             <div className="mt-7 grid gap-5 md:grid-cols-3">
-              {results.slice(0, all ? results.length : 3).map(d => (
+              {data.specialists.slice(0, 3).map(d => (
                 <Card key={d.name} className="flex flex-col">
                   <div className="mb-5 flex items-center justify-between">
                     <span className="grid size-14 place-items-center rounded-full bg-accent text-lg font-bold text-accent-foreground">{d.name.split(" ").map(word => word[0]).join("")}</span>
@@ -131,7 +132,7 @@ export function Directory() {
                 </Card>
               ))}
             </div>
-              </>
+          </>
         )}
       </section>
       {data && (
@@ -151,7 +152,3 @@ export function Directory() {
     </>
   );
 }
-
-
-
-

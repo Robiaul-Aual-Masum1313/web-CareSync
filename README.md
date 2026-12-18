@@ -1,6 +1,17 @@
 # CareSync web
 
-Next.js App Router frontend for specialist search and appointment booking. Phase 1 provides the starter page, TypeScript, Tailwind CSS v4 and shadcn/ui configuration.
+[CareSync](https://web-caresync.vercel.app/) is a Next.js and TypeScript appointment booking demo for patients, specialists and administrators. The [Express API](https://api-caresync.vercel.app/api/health) runs separately.
+
+## Features
+
+- Patients can filter the directory by condition, department, city and fee, save profiles, book a time, pay through Stripe test Checkout and download PDF invoices.
+- Operators can submit credentials, manage slots, review their patient queue, issue consultation notes and track earnings.
+- Administrators review applications, manage departments and accounts, and audit appointments and transactions.
+- Gemini matches fictional examples to listed departments. Keyword search is labeled when the service is unavailable. Use fictional data only.
+
+## Review access
+
+Register a patient or doctor account at [Register](https://web-caresync.vercel.app/register). Operators need a sample certificate and approval to appear publicly. The admin login is admin@caresync.com. The project owner shares the password privately.
 
 ## Local development
 
@@ -8,7 +19,7 @@ Use Node.js 24 and npm. Run these commands in PowerShell from the frontend repos
 
 ```powershell
 npm ci
-Copy-Item .env.example .env.local
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm run dev
 ```
 

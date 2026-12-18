@@ -1,5 +1,6 @@
 "use client";
 
+import { PayButton } from "./pay-button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -31,6 +32,7 @@ export function Booking({ doctorId, slots }: { doctorId: string; slots: Slot[] }
       <h2>Appointment reserved</h2>
       <p className="my-4 break-all">Reference {reference}</p>
       <p>Pending · Unpaid. No payment has been taken.</p>
+      <div className="mt-5"><PayButton id={reference} /></div>
       <Link className="mt-5 inline-block font-semibold text-primary underline" href="/dashboard/patient?tab=appointments">My appointments</Link>
     </Card>
   );
@@ -100,4 +102,3 @@ export function Booking({ doctorId, slots }: { doctorId: string; slots: Slot[] }
     </Card>
   );
 }
-

@@ -1,5 +1,6 @@
 "use client";
 
+import { PayButton } from "./pay-button";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -61,7 +62,10 @@ export function PatientVisits({ items, now, refresh }: {
                   <Button disabled={busy} variant="outline" onClick={() => setConfirming("")}>Keep appointment</Button>
                   <Button disabled={busy} onClick={() => cancel(item._id)}>Confirm cancellation</Button>
                 </div>
-              ) : <Button disabled={busy} variant="outline" onClick={() => setConfirming(item._id)}>Cancel appointment</Button>
+              ) : <div className="flex flex-wrap gap-2">
+                <PayButton id={item._id} disabled={busy} />
+                <Button disabled={busy} variant="outline" onClick={() => setConfirming(item._id)}>Cancel appointment</Button>
+              </div>
             )}
           </article>
         ))}
